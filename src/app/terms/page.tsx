@@ -115,7 +115,7 @@ export default function TermsPage() {
           <p><strong>Institutional Trading Academy Ltd (ITAfx)</strong></p>
           <p>Rodney Court Building, Ground Floor, Rodney Bay, Gros Islet, Saint Lucia</p>
           <p>Company Number: 2025-00535</p>
-          <p>Email: <a href="mailto:contact@itafx.pro">contact@itafx.pro</a></p>
+          <p>Email: <a href="mailto:support@itafxeducation.com">support@itafxeducation.com</a></p>
         </div>
       </main>
 

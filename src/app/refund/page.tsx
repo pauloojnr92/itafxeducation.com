@@ -35,7 +35,7 @@ export default function RefundPage() {
         <h2 className={s.sectionTitle}>2. Refund Procedure</h2>
         <p className={s.text}>To initiate a refund:</p>
         <ul className={s.list}>
-          <li className={s.listItem}>Email <a href="mailto:contact@itafx.pro" style={{ color: "var(--highlight)" }}>contact@itafx.pro</a> with the subject &quot;Refund Request&quot;</li>
+          <li className={s.listItem}>Email <a href="mailto:support@itafxeducation.com" style={{ color: "var(--highlight)" }}>support@itafxeducation.com</a> with the subject &quot;Refund Request&quot;</li>
           <li className={s.listItem}>Include your full name, purchase email address, and Order ID</li>
           <li className={s.listItem}>Optionally describe why you are requesting the refund (helps us improve)</li>
         </ul>
@@ -67,7 +67,7 @@ export default function RefundPage() {
         <h2 className={s.sectionTitle}>6. Contact</h2>
         <div className={s.contactBlock}>
           <p><strong>Institutional Trading Academy Ltd (ITAfx)</strong></p>
-          <p>Email: <a href="mailto:contact@itafx.pro">contact@itafx.pro</a></p>
+          <p>Email: <a href="mailto:support@itafxeducation.com">support@itafxeducation.com</a></p>
           <p>Rodney Court Building, Ground Floor, Rodney Bay, Gros Islet, Saint Lucia</p>
           <p>Response time: within 2 business days</p>
         </div>

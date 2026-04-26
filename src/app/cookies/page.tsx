@@ -91,7 +91,7 @@ export default function CookiesPage() {
         <h2 className={s.sectionTitle}>6. Contact</h2>
         <div className={s.contactBlock}>
           <p><strong>Institutional Trading Academy Ltd (ITAfx)</strong></p>
-          <p>Email: <a href="mailto:contact@itafx.pro">contact@itafx.pro</a></p>
+          <p>Email: <a href="mailto:support@itafxeducation.com">support@itafxeducation.com</a></p>
           <p>Rodney Court Building, Ground Floor, Rodney Bay, Gros Islet, Saint Lucia</p>
         </div>
       </main>

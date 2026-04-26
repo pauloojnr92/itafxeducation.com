@@ -29,7 +29,7 @@ export default function PrivacyPage() {
           <p><strong>Institutional Trading Academy Ltd (ITAfx)</strong></p>
           <p>Rodney Court Building, Ground Floor, Rodney Bay, Gros Islet, Saint Lucia</p>
           <p>Company Number: 2025-00535</p>
-          <p>Email: <a href="mailto:contact@itafx.pro">contact@itafx.pro</a></p>
+          <p>Email: <a href="mailto:support@itafxeducation.com">support@itafxeducation.com</a></p>
         </div>
 
         <h2 className={s.sectionTitle}>2. Information We Gather</h2>
@@ -102,7 +102,7 @@ export default function PrivacyPage() {
           <li className={s.listItem}><strong>Withdraw consent:</strong> Revoke any previously given consent</li>
         </ul>
         <p className={s.text}>
-          To exercise these rights, write to <a href="mailto:contact@itafx.pro" style={{ color: "var(--highlight)" }}>contact@itafx.pro</a>. We respond within 30 days.
+          To exercise these rights, write to <a href="mailto:support@itafxeducation.com" style={{ color: "var(--highlight)" }}>support@itafxeducation.com</a>. We respond within 30 days.
         </p>
 
         <h2 className={s.sectionTitle}>9. Security Measures</h2>
@@ -123,7 +123,7 @@ export default function PrivacyPage() {
         <h2 className={s.sectionTitle}>12. Contact</h2>
         <div className={s.contactBlock}>
           <p><strong>Institutional Trading Academy Ltd (ITAfx)</strong></p>
-          <p>Email: <a href="mailto:contact@itafx.pro">contact@itafx.pro</a></p>
+          <p>Email: <a href="mailto:support@itafxeducation.com">support@itafxeducation.com</a></p>
           <p>Rodney Court Building, Ground Floor, Rodney Bay, Gros Islet, Saint Lucia</p>
         </div>
       </main>

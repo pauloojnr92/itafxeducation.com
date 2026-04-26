@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 import Link from "next/link";
 import { StudyPrograms } from "@/components/StudyPrograms";
 import s from "./page.module.css";
@@ -105,10 +105,33 @@ const QUESTIONS = [
 
 export default function HomePage() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendErr, setSendErr] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
-  function onSubmit(e: FormEvent) {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    setSent(true);
+    const fd = new FormData(formRef.current!);
+    setSending(true);
+    setSendErr(false);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: fd.get("fname"),
+          email: fd.get("femail"),
+          topic: fd.get("ftopic"),
+          message: fd.get("fmsg"),
+        }),
+      });
+      if (!res.ok) throw new Error();
+      setSent(true);
+    } catch {
+      setSendErr(true);
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -323,7 +346,7 @@ export default function HomePage() {
                 <strong>Security notice.</strong> We will never request banking credentials, card numbers, passwords, or payments through unofficial channels. Report any suspicious contact claiming to represent ITAfx.
               </p>
             </div>
-            <form className={s.contactForm} onSubmit={onSubmit}>
+            <form className={s.contactForm} onSubmit={onSubmit} ref={formRef}>
               {sent ? (
                 <div className={s.contactDone}>
                   <h4>Message received.</h4>
@@ -361,7 +384,8 @@ export default function HomePage() {
                     <input type="checkbox" required />
                     <span>I have reviewed and accept the <Link href="/privacy">Privacy Policy</Link> and <Link href="/terms">Terms of Use</Link>.</span>
                   </label>
-                  <button type="submit" className={s.submitBtn}>Send Message</button>
+                  {sendErr && <p style={{ color: "#ef4444", fontSize: 13 }}>Something went wrong. Please email support@itafxeducation.com directly.</p>}
+                  <button type="submit" className={s.submitBtn} disabled={sending}>{sending ? "Sending..." : "Send Message"}</button>
                 </>
               )}
             </form>
@@ -402,7 +426,7 @@ export default function HomePage() {
               <h5>Transparency</h5>
               <Link href="/risk">Full Disclaimer</Link>
               <a href="#contact">Contact Us</a>
-              <a href="mailto:contact@itafx.pro">contact@itafx.pro</a>
+              <a href="mailto:support@itafxeducation.com">support@itafxeducation.com</a>
             </div>
           </div>
 

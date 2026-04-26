@@ -107,7 +107,7 @@ export default function RiskPage() {
           <p><strong>Institutional Trading Academy Ltd (ITAfx)</strong></p>
           <p>Company Number: 2025-00535</p>
           <p>Registered Address: Offices of ACE Corporate Services, Ground Floor, Rodney Court Building, Rodney Bay, Gros Islet, Saint Lucia</p>
-          <p>Email: <a href="mailto:contact@itafx.pro">contact@itafx.pro</a></p>
+          <p>Email: <a href="mailto:support@itafxeducation.com">support@itafxeducation.com</a></p>
         </div>
       </main>
 
