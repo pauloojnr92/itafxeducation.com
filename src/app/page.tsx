@@ -147,7 +147,7 @@ export default function HomePage() {
       <header className={s.hero} id="home">
         <div className={s.heroInner}>
           <div className={s.heroContent}>
-            <p className={s.heroBadge}>Since 2019 &middot; Financial Education</p>
+            <p className={s.heroBadge}>Institutional Trading Academy &middot; Financial Education</p>
             <h1 className={s.heroHeading}>
               Understanding Markets Through <em className={s.em}>Education</em>, Not Guesswork.
             </h1>

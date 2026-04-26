@@ -1,16 +1,25 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 
 const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+const CONSENT_KEY = "itafx_cookie_consent";
 
 export function MetaPixel() {
   const pathname = usePathname();
+  const [allowed, setAllowed] = useState(false);
 
   useEffect(() => {
-    if (!PIXEL_ID || typeof window.fbq !== "function") return;
+    const check = () => localStorage.getItem(CONSENT_KEY) === "1";
+    if (check()) { setAllowed(true); return; }
+    const id = setInterval(() => { if (check()) { setAllowed(true); clearInterval(id); } }, 500);
+    return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    if (!allowed || !PIXEL_ID || typeof window.fbq !== "function") return;
 
     if (pathname === "/") {
       fetch("/api/meta-pageview", { method: "POST" })
@@ -28,9 +37,9 @@ export function MetaPixel() {
     } else {
       window.fbq("track", "PageView");
     }
-  }, [pathname]);
+  }, [pathname, allowed]);
 
-  if (!PIXEL_ID || pathname.startsWith("/admin")) return null;
+  if (!PIXEL_ID || !allowed || pathname.startsWith("/admin")) return null;
 
   return (
     <Script id="fb-pixel" strategy="afterInteractive">

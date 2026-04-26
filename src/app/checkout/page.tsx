@@ -186,7 +186,7 @@ function CheckoutFlow() {
       setCouponMsg({ ok: true, txt: `"${c}" applied — ${COUPONS[c].label}.` });
     } else {
       setCoupon(null);
-      setCouponMsg({ ok: false, txt: "Invalid code. Try STUDENT10, WELCOME50 or EARLYBIRD." });
+      setCouponMsg({ ok: false, txt: "Invalid promo code. Please check and try again." });
     }
   }
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Bitter } from "next/font/google";
 import { MetaPixel } from "@/components/MetaPixel";
+import { CookieConsent } from "@/components/CookieConsent";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -45,6 +46,7 @@ export default function RootLayout({
       <body>
         {children}
         <MetaPixel />
+        <CookieConsent />
       </body>
     </html>
   );
